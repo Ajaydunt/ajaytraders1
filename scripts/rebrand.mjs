@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'fs';
 import { join, extname } from 'path';
 
 const ROOT = join(import.meta.dirname, '..');
-const CHECKOUT = 'https://uhmkxvpy.mychariow.shop/activation-ajayd/checkout';
+const CHECKOUT = 'https://dhnxkqeb.mychariow.shop/prd_5uiidhsj/checkout';
 const WHATSAPP = 'https://wa.me/254705936641?text=Hello%20%F0%9F%91%8B%2C%20am%20interested';
 const EMAIL = 'dansonswertz@gmail.com';
 const ABOUT_TEXT =
