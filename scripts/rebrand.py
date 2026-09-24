@@ -2,7 +2,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHECKOUT = 'https://dhnxkqeb.mychariow.shop/prd_5uiidhsj/checkout'
+CHECKOUT = 'https://uhmkxvpy.mychariow.shop/activation-ajayd/checkout'
 WHATSAPP = 'https://wa.me/254705936641?text=Hello%20%F0%9F%91%8B%2C%20am%20interested'
 EMAIL = 'dansonswertz@gmail.com'
 ABOUT_TEXT = (
