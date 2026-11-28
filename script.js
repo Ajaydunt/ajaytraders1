@@ -1,6 +1,6 @@
 // Register service worker
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js?v=7')
+  navigator.serviceWorker.register('/sw.js?v=8')
     .then(() => console.log('SW registered'))
     .catch((err) => console.error('SW failed:', err));
 }
