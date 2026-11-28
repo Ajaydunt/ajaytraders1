@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ajaytraders-cache-v5';
+const CACHE_NAME = 'ajaytraders-cache-v7';
 const PRECACHE = [
   '/',
   '/index.html',
