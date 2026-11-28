@@ -3,7 +3,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKOUT = 'https://selar.com/57m4y4zfb8'
-WHATSAPP = 'https://wa.me/254705936641?text=Hello%20%F0%9F%91%8B%2C%20am%20interested'
+TELEGRAM = 'http://t.me/lavenderlavish'
 EMAIL = 'dansonswertz@gmail.com'
 ABOUT_TEXT = (
     'Join Ajaytraders Chat Site, the trusted platform where Africans and people around the world '
@@ -37,7 +37,7 @@ def rebrand(content, path):
     s = content
 
     s = s.replace('https://star-hela.com/register.php?ref=MartinKe', CHECKOUT)
-    s = re.sub(r'https://wa\.me/254798106328[^"\']*', WHATSAPP, s)
+    s = re.sub(r'https://wa\.me/254798106328[^"\']*', TELEGRAM, s)
     s = s.replace('https://imochat.site', 'https://ajaytraders.site')
     s = s.replace('imochat.site', 'ajaytraders.site')
 
@@ -128,8 +128,8 @@ def rebrand(content, path):
         return EMAIL
 
     s = re.sub(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}', replace_email, s)
-    s = re.sub(r'href="tel:[^"]*"', f'href="{WHATSAPP}"', s)
-    s = re.sub(r"href='tel:[^']*'", f"href='{WHATSAPP}'", s)
+    s = re.sub(r'href="tel:[^"]*"', f'href="{TELEGRAM}"', s)
+    s = re.sub(r"href='tel:[^']*'", f"href='{TELEGRAM}'", s)
 
     return s
 
