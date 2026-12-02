@@ -2,7 +2,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHECKOUT = 'https://selar.com/57m4y4zfb8'
+CHECKOUT = '#'
 TELEGRAM = 'http://t.me/lavenderlavish'
 EMAIL = 'dansonswertz@gmail.com'
 ABOUT_TEXT = (

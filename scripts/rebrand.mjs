@@ -2,8 +2,8 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'fs';
 import { join, extname } from 'path';
 
 const ROOT = join(import.meta.dirname, '..');
-const CHECKOUT = 'https://selar.com/57m4y4zfb8';
-const WHATSAPP = 'https://wa.me/254705936641?text=Hello%20%F0%9F%91%8B%2C%20am%20interested';
+const CHECKOUT = '#';
+const TELEGRAM = 'http://t.me/lavenderlavish';
 const EMAIL = 'dansonswertz@gmail.com';
 const ABOUT_TEXT =
   'Join Ajaytraders Chat Site, the trusted platform where Africans and people around the world get paid to chat with lonely foreigners. Enjoy instant withdrawals to , MoMo,crypto or any other mobile money account Over 80,000 users are earning daily.';
@@ -31,7 +31,7 @@ function rebrand(content, filePath) {
 
   // URLs and links
   s = s.replace(/https:\/\/star-hela\.com\/register\.php\?ref=MartinKe/g, CHECKOUT);
-  s = s.replace(/https:\/\/wa\.me\/254798106328[^"'\s]*/g, WHATSAPP);
+  s = s.replace(/https:\/\/wa\.me\/254798106328[^"'\s]*/g, TELEGRAM);
   s = s.replace(/https:\/\/imochat\.site/g, 'https://ajaytraders.site');
   s = s.replace(/imochat\.site/g, 'ajaytraders.site');
 
@@ -145,9 +145,9 @@ function rebrand(content, filePath) {
     return EMAIL;
   });
 
-  // Remove tel: links (keep WhatsApp only)
-  s = s.replace(/href="tel:[^"]*"/g, `href="${WHATSAPP}"`);
-  s = s.replace(/href='tel:[^']*'/g, `href='${WHATSAPP}'`);
+  // Remove tel: links (keep Telegram only)
+  s = s.replace(/href="tel:[^"]*"/g, `href="${TELEGRAM}"`);
+  s = s.replace(/href='tel:[^']*'/g, `href='${TELEGRAM}'`);
 
   return s;
 }
