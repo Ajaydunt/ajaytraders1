@@ -1,11 +1,50 @@
 // Register service worker
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js?v=10')
+  navigator.serviceWorker.register('/sw.js?v=11')
     .then(() => console.log('SW registered'))
     .catch((err) => console.error('SW failed:', err));
 }
 
 var CHECKOUT_URL = 'https://flxpfdjx.mychariow.com/prd_y02v76pr/checkout';
+var CONTACT_URL = 'http://t.me/lavenderlavish';
+var deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+function isDownloadApp(node) {
+  if (!node || node.nodeType !== 1) node = node && node.parentElement;
+  if (!node || !node.closest) return false;
+  return !!node.closest('#installApp');
+}
+
+function contactLink(node) {
+  if (!node || node.nodeType !== 1) node = node && node.parentElement;
+  if (!node || !node.closest) return null;
+  var link = node.closest('a[href]');
+  if (!link) return null;
+  if (link.getAttribute('aria-label') === 'Join our Telegram Channel') return link;
+  var href = link.getAttribute('href') || '';
+  if (href.indexOf('t.me/lavenderlavish') !== -1) return link;
+  return null;
+}
+
+function openContact() {
+  window.open(CONTACT_URL, '_blank', 'noopener');
+}
+
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function () {
+      deferredPrompt = null;
+    });
+    return;
+  }
+  alert('App install not ready yet. Try refreshing.');
+}
 
 function interactiveTarget(node) {
   if (!node || node.nodeType !== 1) node = node && node.parentElement;
@@ -17,6 +56,15 @@ function interactiveTarget(node) {
 
 function retargetAnchor(anchor) {
   if (!anchor || anchor.tagName !== 'A') return;
+  if (anchor.id === 'installApp') {
+    if (anchor.getAttribute('href') !== '#') anchor.setAttribute('href', '#');
+    return;
+  }
+  if (anchor.getAttribute('aria-label') === 'Join our Telegram Channel') {
+    if (anchor.getAttribute('href') !== CONTACT_URL) anchor.setAttribute('href', CONTACT_URL);
+    if (anchor.getAttribute('target') !== '_blank') anchor.setAttribute('target', '_blank');
+    return;
+  }
   if (anchor.getAttribute('href') !== CHECKOUT_URL) {
     anchor.setAttribute('href', CHECKOUT_URL);
   }
@@ -44,6 +92,20 @@ function goToCheckout(newTab) {
 document.addEventListener(
   'click',
   function (e) {
+    if (isDownloadApp(e.target)) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      installApp();
+      return;
+    }
+    if (contactLink(e.target)) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      openContact();
+      return;
+    }
     var target = interactiveTarget(e.target);
     if (!target) return;
     e.preventDefault();
@@ -58,6 +120,14 @@ document.addEventListener(
   'auxclick',
   function (e) {
     if (e.button !== 1) return;
+    if (isDownloadApp(e.target) || contactLink(e.target)) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      if (isDownloadApp(e.target)) installApp();
+      else openContact();
+      return;
+    }
     var target = interactiveTarget(e.target);
     if (!target) return;
     e.preventDefault();
@@ -72,6 +142,14 @@ document.addEventListener(
   'keydown',
   function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (isDownloadApp(e.target) || contactLink(e.target)) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      if (isDownloadApp(e.target)) installApp();
+      else openContact();
+      return;
+    }
     var target = interactiveTarget(e.target);
     if (!target) return;
     if (e.key === ' ' && target.tagName !== 'BUTTON' && target.getAttribute('role') !== 'button') return;
